@@ -5,16 +5,6 @@ public class Persona {
     private String email;
     private String telefono;
 
-    public Persona() {}
-
-    public Persona(String nombre, String apellido, int edad, String email, String telefono) {
-        this.nombre = nombre;
-        this.apellido = apellido;
-        this.edad = edad;
-        this.email = email;
-        this.telefono = telefono;
-    }
-
     /*
      * TODO: Crea el constructor de la clase Persona que reciba como parámetro una cadena
      * de caracteres con los valores separados por comas (,)
@@ -26,6 +16,31 @@ public class Persona {
      * 3. Convertir el tercer valor (edad) a entero.
      * 4. No lanzar excepciones. Si algo falla, asigna valores por defecto.
      */
+
+    public Persona(String csv) {
+        try {
+            String[] valores = csv.split(",");
+            this.nombre = valores[0];
+            this.apellido = valores[1];
+            this.edad = Integer.parseInt(valores[2]);
+            this.email = valores[3];
+            this.telefono = valores[4];
+        } catch (Exception e) {
+            this.nombre = "Desconocido";
+            this.apellido = "Desconocido";
+            this.edad = 0;
+            this.email = "";
+            this.telefono = "";
+        }
+    }
+
+    public Persona(String nombre, String apellido, int edad, String email, String telefono) {
+        this.nombre = nombre;
+        this.apellido = apellido;
+        this.edad = edad;
+        this.email = email;
+        this.telefono = telefono;
+    }
 
     public String getNombre() {
         return nombre;
